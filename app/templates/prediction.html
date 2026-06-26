@@ -1,0 +1,122 @@
+{% extends 'home.html' %}
+
+{% block navbar %}
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav ">
+      <li class="nav-item">
+        <a style="color: white;" class="nav-link" href="{{url_for('home')}}">UserHome <span class="sr-only">(current)</span></a>
+      </li>
+      <li class="nav-item">
+        <a style="color: white;" class="nav-link" href="{{url_for('algorithm')}}"> Algorithm</a>
+      </li>
+      <li class="nav-item">
+        <a style="color: yellow;" class="nav-link active" href="{{url_for('prediction')}}"> Prediction</a>
+      </li>
+      <li class="nav-item">
+        <a style="color: white;" class="nav-link" href="{{url_for('graph')}}"> Graph</a>
+      </li>
+      <li class="nav-item">
+        <a style="color: white;" class="nav-link" href="{{url_for('index')}}">Logout</a>
+      </li>
+    </ul>
+  </div>
+{% endblock %}
+
+{% block content %}
+<section style="margin-top: -20px;" class="contact_section layout_padding">
+    <div class="container">
+        {% if vehicle_status %}
+        <center>
+            <h2 style="color: ivory; font-family: 'Times New Roman', Times, serif;">{{ vehicle_status }}</h2>
+        </center>
+        {% endif %}
+
+        <div class="row">
+            <div style="margin-left: 300px; margin-top: 20px;" class="col-md-6">
+                <form action="{{ url_for('prediction') }}" method="post">
+
+                    <div>
+                        <center>
+                            <input class="form-control" type="number" name="year" placeholder="Enter Year" style="color: black;" required />
+                        </center>
+                    </div>
+
+                    <div>
+                        <center>
+                            <input class="form-control" type="text" name="make" placeholder="Enter Make" style="color: black;" required />
+                        </center>
+                    </div>
+
+                    <div>
+                        <center>
+                            <input class="form-control" type="text" name="model" placeholder="Enter Model" style="color: black;" required />
+                        </center>
+                    </div>
+
+                    <div>
+                        <center>
+                            <input class="form-control" type="text" name="vehicle_class" placeholder="Enter Vehicle Class" style="color: black;" required />
+                        </center>
+                    </div>
+
+                    <div>
+                        <center>
+                            <input class="form-control" type="number" step="0.1" name="engine_size" placeholder="Enter Engine Size" style="color: black;" required />
+                        </center>
+                    </div>
+
+                    <div>
+                        <center>
+                            <input class="form-control" type="number" name="cylinders" placeholder="Enter Cylinders" style="color: black;" required />
+                        </center>
+                    </div>
+
+                    <div>
+                        <center>
+                            <input class="form-control" type="text" name="transmission" placeholder="Enter Transmission Type" style="color: black;" required />
+                        </center>
+                    </div>
+
+                    <div>
+                        <center>
+                            <input class="form-control" type="text" name="fuel" placeholder="Enter Fuel Type" style="color: black;" required />
+                        </center>
+                    </div>
+
+                    <div>
+                        <center>
+                            <input class="form-control" type="number" step="0.1" name="fuel_consumption" placeholder="Enter Fuel Consumption (L/100 km)" style="color: black;" required />
+                        </center>
+                    </div>
+
+                    <div>
+                        <center>
+                            <input class="form-control" type="number" step="0.1" name="hwy" placeholder="Enter HWY (L/100 km)" style="color: black;" required />
+                        </center>
+                    </div>
+
+                    <div>
+                        <center>
+                            <input class="form-control" type="number" step="0.1" name="comb" placeholder="Enter Combined Consumption (L/100 km)" style="color: black;" required />
+                        </center>
+                    </div>
+
+                    <div>
+                        <center>
+                            <input class="form-control" type="number" name="mpg" placeholder="Enter Combined Consumption (mpg)" style="color: black;" required />
+                        </center>
+                    </div>
+
+                    <div class="d-flex">
+                        <center>
+                            <button style="margin-left: 180px; border-radius: 5px; font-family: 'Times New Roman', Times, serif;" type="submit">
+                                Predict!
+                            </button>
+                        </center>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
